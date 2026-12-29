@@ -1,0 +1,84 @@
+
+# ==========================================
+# NEXUS - Workflow Automation Engine
+# ==========================================
+
+# 1. Core Backend Framework
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+python-multipart
+
+# 2. Database & ORM
+sqlalchemy[asyncio]
+asyncpg
+psycopg[binary]
+alembic
+
+# 3. Authentication & Security
+PyJWT[crypto]
+pwdlib[argon2]
+cryptography
+email-validator
+
+# 4. Redis & Caching
+redis
+slowapi
+
+# 5. Distributed Task Processing
+celery[redis]
+kombu
+amqp
+flower
+
+# 6. HTTP Requests & External Integrations
+httpx
+aiohttp
+tenacity
+aiosmtplib
+
+# 7. Workflow Execution Engine
+networkx
+croniter
+jsonpath-ng
+
+# 8. Real-Time Communication
+websockets
+
+# 9. Logging & Monitoring
+structlog
+prometheus-client
+prometheus-fastapi-instrumentator
+sentry-sdk[fastapi]
+
+# 10. Distributed Tracing
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-instrumentation-fastapi
+opentelemetry-instrumentation-sqlalchemy
+opentelemetry-instrumentation-celery
+opentelemetry-instrumentation-httpx
+opentelemetry-exporter-otlp
+
+# 11. Testing
+pytest
+pytest-asyncio
+pytest-cov
+pytest-mock
+respx
+faker
+testcontainers[postgres,redis,rabbitmq]
+
+# 12. Performance & Load Testing
+locust
+
+# 13. Code Quality & Security Auditing
+ruff
+mypy
+bandit
+pip-audit
+
+# 14. Cloud & Object Storage
+boto3
