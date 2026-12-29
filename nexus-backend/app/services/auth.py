@@ -1,6 +1,8 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
 from starlette.concurrency import run_in_threadpool
+from app.api.dependencies import get_current_user
+from app.models import User
 
 from app.models import User
 from app.schemas.user import UserCreate, UserLogin

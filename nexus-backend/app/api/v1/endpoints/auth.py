@@ -11,6 +11,8 @@ from app.schemas.user import (
 
 from app.schemas.token import TokenResponse
 
+from app.api.dependencies import get_current_user
+from app.models import User
 from app.services.auth import AuthService
 
 from app.core.exceptions import (
@@ -50,3 +52,11 @@ async def login(data:UserLogin,db:AsyncSession=Depends(get_db)):
             status_code=status.HTTP_403_FORBIDDEN,
             detail=str(exc)
         ) from exc
+@router.get(
+    "/me",
+    response_model=UserResponse
+)
+async def get_me(
+    current_user: User = Depends(get_current_user)
+):
+    return current_user
